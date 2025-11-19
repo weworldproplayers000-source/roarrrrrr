@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love Shikha ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ffb3df, #ffd6f7);
+        height: 100vh;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .center {
+        text-align: center;
+        width: 100%;
+        position: absolute;
+        top: 10%;
+        padding: 0 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 40px 60px;
+        border-radius: 25px;
+        box-shadow: 0px 15px 35px rgba(0,0,0,0.2);
+        font-size: 2rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    .balloon {
+        position: absolute;
+        width: 40px;
+        height: 60px;
+        border-radius: 50% 50% 45% 45%;
+        animation: floatUp 5s linear forwards;
+        opacity: 0;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-140vh); opacity: 0; }
+    }
+
+    .textRibbon {
+        font-size: 2.2rem;
+        font-weight: bold;
+        color: #ff0a83;
+        margin-bottom: 15px;
+        animation: pop 0.6s ease-out;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .btn {
+        font-size: 1.4rem;
+        padding: 12px 25px;
+        border-radius: 15px;
+        border: none;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yesBtn {
+        background: #ff4d9d;
+        color: white;
+    }
+
+    #noBtn {
+        background: #999;
+        color: white;
+        position: absolute;
+        padding: 12px 25px;
+        border-radius: 15px;
+    }
+</style>
+</head>
+<body>
+
+<!-- FIRST CARD -->
+<div id="firstCard" class="card">💖 It's for my love 💖</div>
+
+<!-- LOVE MESSAGE -->
+<div id="kittySection" class="center" style="display:none;">
+    <div class="textRibbon">🎀💗🎀</div>
+
+    <h1 style="color:#ff0a83;">
+        I love you sooo much Shikha ❤️🎀
+    </h1>
+
+    <div id="question" style="display:none;">
+        <h2>Do you love me? 💗</h2>
+
+        <button id="yesBtn" class="btn" onclick="sayYes()">YES 💞</button>
+        <button id="noBtn" class="btn">NO ❌</button>
+    </div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="finalMessage" class="center" style="display:none;">
+    <div class="textRibbon">🎀💗🎀</div>
+
+    <h1 style="color:#ff0a7a;">
+        I already know baccha ❤️
+    </h1>
+
+    <h2 style="font-size:1.8rem; margin-top:15px;">
+        You're my cutie and I love you foreverrrrrr 🎀😘
+    </h2>
+</div>
+
+<script>
+const colors = ["#ff4da6", "#ff80bf", "#ff99cc", "#ff6699", "#ff3377"];
+
+document.getElementById("firstCard").onclick = function () {
+    this.style.display = "none";
+
+    // Balloons
+    for (let i = 0; i < 25; i++) {
+        let b = document.createElement("div");
+        b.classList.add("balloon");
+        b.style.left = Math.random() * window.innerWidth + "px";
+        b.style.background = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(b);
+
+        setTimeout(() => b.remove(), 6000);
+    }
+
+    setTimeout(() => {
+        document.getElementById("kittySection").style.display = "block";
+
+        setTimeout(() => {
+            document.getElementById("question").style.display = "block";
+            moveNoButton();
+        }, 900);
+    }, 800);
+};
+
+// NO button escapes
+const noBtn = document.getElementById("noBtn");
+function moveNoButton() {
+    document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+        const dist = Math.hypot(
+            e.clientX - (rect.left + rect.width / 2),
+            e.clientY - (rect.top + rect.height / 2)
+        );
+
+        if (dist < 120) {
+            noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+        }
+    });
+}
+
+// YES button
+function sayYes() {
+    document.getElementById("kittySection").style.display = "none";
+    document.getElementById("finalMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
